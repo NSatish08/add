@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Flex Slider</title>
+
+    <style>
+      /* Base Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: #f8fafc;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+
+      /* SLIDER CONTAINER SYSTEM */
+      .slider-section {
+        width: 100%;
+        max-width: 1100px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .slider-wrapper {
+        position: relative;
+        height: 450px;
+        width: 100%;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        background: #000; /* Fallback background */
+      }
+
+      /* Individual Slide Panel */
+      .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.8s ease-in-out,
+          visibility 0.8s ease-in-out;
+        display: flex;
+        align-items: center;
+        padding: 40px 60px;
+        background-size: cover;
+        background-position: center;
+      }
+
+      /* Dark Overlay */
+      .slide::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.8) 0%,
+          rgba(0, 0, 0, 0.3) 100%
+        );
+        z-index: 1;
+      }
+
+      .slide.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* Content inside Slide */
+      .slide-content {
+        position: relative;
+        z-index: 2;
+        color: #ffffff;
+        max-width: 600px;
+        transform: translateY(30px);
+        transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1) 0.2s;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .slide.active .slide-content {
+        transform: translateY(0);
+      }
+
+      .slide-content h2 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.1;
+        font-weight: 800;
+      }
+
+      .slide-content p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-bottom: 10px;
+      }
+
+      /* CTA Button */
+      .slide-cta-btn {
+        display: inline-block;
+        align-self: flex-start;
+        padding: 14px 36px;
+        background: #007bff;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 50px;
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .slide-cta-btn:hover {
+        transform: translateY(-3px);
+        background: #0056b3;
+        box-shadow: 0 8px 25px rgba(0, 86, 179, 0.4);
+      }
+
+      /* Progress Bar */
+      .timer-progress-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 6px;
+        background: #007bff;
+        z-index: 10;
+        width: 0%;
+      }
+
+      .timer-progress-bar.run-timer {
+        animation: tracking-line 10s linear forwards;
+      }
+
+      @keyframes tracking-line {
+        from {
+          width: 0%;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      /* Dots Navigation */
+      .slider-navigation-dots {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #cbd5e1;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .dot.active {
+        background: #007bff;
+        width: 32px;
+        border-radius: 10px;
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 600px) {
+        .slider-wrapper {
+          height: 500px;
+        }
+        .slide {
+          padding: 30px;
+        }
+        .slide-content {
+          text-align: center;
+          align-items: center;
+        }
+        .slide-cta-btn {
+          align-self: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="slider-section">
+      <div class="slider-wrapper">
+        <!-- SLIDE 1 -->
+        <div
+          class="slide active"
+          style="
+            background-image: url(&quot;https://www.image2url.com/r2/default/images/1781241833608-f4e87054-e37a-4875-8f7d-ee26c039fdff.jpeg&quot;);
+          "
+        >
+          <div class="slide-content">
+            <h2>Associate Software Engineer</h2>
+            <p>Join our engineering team and build the future of tech.</p>
+            <a
+              href="https://docs.google.com/forms/u/0/d/e/1FAIpQLSdQ5TPk4OmqLCZlmEMeDoUJGi1ODh4LGB-rPLp4xtJLfwuh_w/formResponse"
+              class="slide-cta-btn"
+              >Apply Now</a
+            >
+          </div>
+        </div>
+        <!-- Fixed missing closing div here -->
+
+        <!-- SLIDE 2 -->
+        <div
+          class="slide"
+          style="
+            background-image: url(&quot;https://www.image2url.com/r2/default/images/1781241334521-0c4092f7-1092-4fc2-a37e-b23f88d41cd2.jpeg&quot;);
+          "
+        >
+          <div class="slide-content">
+            <h2>CloudSEK Hiring</h2>
+            <p>SDE Intern — Frontend Development</p>
+            <a
+              href="https://job-boards.greenhouse.io/cloudsek/jobs/5831215004?hl=en-US"
+              class="slide-cta-btn"
+              >View Job</a
+            >
+          </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div
+          class="slide"
+          style="
+            background-image: url(&quot;https://www.image2url.com/r2/default/images/1781190709841-a2efc6e8-6eb0-4a91-8bca-bd0b6b54d70b.jpeg&quot;);
+          "
+        >
+          <div class="slide-content">
+            <h2>Sweet Wishes</h2>
+            <p>A message from the ALPHA team.</p>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="progress-line" class="timer-progress-bar"></div>
+      </div>
+
+      <!-- Navigation Dots -->
+      <div class="slider-navigation-dots">
+        <div class="dot active" onclick="jumpToSlide(0)"></div>
+        <div class="dot" onclick="jumpToSlide(1)"></div>
+        <div class="dot" onclick="jumpToSlide(2)"></div>
+      </div>
+    </section>
+
+    <script>
+      const slides = document.querySelectorAll(".slide");
+      const dots = document.querySelectorAll(".dot");
+      const progressBar = document.getElementById("progress-line");
+
+      let currentIndex = 0;
+      let timer;
+      const duration = 10000; // 10 seconds
+
+      function resetProgressBar() {
+        progressBar.classList.remove("run-timer");
+        void progressBar.offsetWidth; // Trigger reflow to restart animation
+        progressBar.classList.add("run-timer");
+      }
+
+      function showSlide(index) {
+        // Remove active class from current slide and dot
+        slides[currentIndex].classList.remove("active");
+        dots[currentIndex].classList.remove("active");
+
+        // Update index
+        currentIndex = index;
+
+        // Add active class to new slide and dot
+        slides[currentIndex].classList.add("active");
+        dots[currentIndex].classList.add("active");
+
+        resetProgressBar();
+      }
+
+      function nextSlide() {
+        let next = (currentIndex + 1) % slides.length;
+        showSlide(next);
+      }
+
+      function startAutoPlay() {
+        clearInterval(timer);
+        resetProgressBar();
+        timer = setInterval(nextSlide, duration);
+      }
+
+      function jumpToSlide(index) {
+        if (index === currentIndex) return;
+        showSlide(index);
+        startAutoPlay(); // Restart timer on manual click
+      }
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", startAutoPlay);
+    </script>
+  </body>
+</html>
